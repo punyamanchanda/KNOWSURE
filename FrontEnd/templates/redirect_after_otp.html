@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Sending OTP...</title>
+    <script>
+        window.onload = function() {
+            const url = "{{ whatsapp_url }}";
+            window.open(url, "_blank");          // open WhatsApp
+            window.location.href = "/verify_mobile_otp_page";   // go to OTP page
+        }
+    </script>
+</head>
+<body>
+    <p>Redirecting to WhatsApp and OTP page...</p>
+</body>
+</html>

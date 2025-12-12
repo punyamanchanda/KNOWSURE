@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Biometric Verification</title>
+    <style>
+        body { background:#0a0e27; color:white; font-family:'Segoe UI'; text-align:center; }
+        .container { margin-top:50px; }
+        .card { background:rgba(255,255,255,0.05); padding:20px; border-radius:15px; width:500px; margin:auto; }
+        video, img { width:100%; border-radius:10px; }
+        .btn {
+            background:linear-gradient(135deg,#020553,#6366f1);
+            padding:10px 25px; border:none;
+            color:white; font-weight:bold; border-radius:50px;
+            margin-top:20px; cursor:pointer;
+            width:100%;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+        <h2>Biometric Verification</h2>
+
+        <h4>Take a Selfie</h4>
+        <video id="video" autoplay></video>
+        <button class="btn" onclick="captureSelfie()">Capture Selfie</button>
+        <img id="selfie" style="margin-top:10px; display:none;"/>
+
+        <hr style="border-color:#555;">
+
+        <h4>Upload ID Photo</h4>
+        <input type="file" id="idPhoto" accept="image/*" class="btn">
+
+        <button class="btn" onclick="submitVerification()">Verify Biometrics</button>
+    </div>
+</div>
+
+<script>
+let selfieData = "";
+
+navigator.mediaDevices.getUserMedia({ video: true })
+    .then(stream => { document.getElementById("video").srcObject = stream; });
+
+function captureSelfie() {
+    const video = document.getElementById("video");
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(video, 0, 0);
+
+    selfieData = canvas.toDataURL("image/jpeg");
+
+    document.getElementById("selfie").src = selfieData;
+    document.getElementById("selfie").style.display = "block";
+}
+
+async function submitVerification() {
+    const idFile = document.getElementById("idPhoto").files[0];
+    if (!selfieData || !idFile) {
+        alert("Capture selfie & upload ID photo!");
+        return;
+    }
+
+    let idBase64 = await toBase64(idFile);
+
+    fetch("/process_biometrics", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            selfie: selfieData,
+            id_photo: idBase64
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) window.location.href = "/biometric_success";
+        else alert("Biometric verification failed!");
+    });
+}
+
+function toBase64(file) {
+    return new Promise((resolve, reject) => {
+        let reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+    });
+}
+</script>
+
+</body>
+</html>

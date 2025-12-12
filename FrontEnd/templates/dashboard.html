@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYC Dashboard</title>
+
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #0a0e27;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .navbar-custom {
+            background: rgba(2, 5, 83, 0.9);
+            padding: 15px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .navbar-brand {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .dashboard-container {
+            max-width: 1000px;
+            margin: 80px auto;
+        }
+
+        /* Profile Card */
+        .profile-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 10px 40px rgba(99,102,241,0.3);
+        }
+
+        .profile-card h2 {
+            font-size: 32px;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #fff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .info-item {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .info-item strong {
+            color: #a5b4fc;
+        }
+
+        /* Tracker */
+        .tracker-title {
+            font-size: 36px;
+            text-align: center;
+            margin-top: 60px;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #fff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tracker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .tracker-card {
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: 0.3s ease;
+            cursor: pointer;
+        }
+
+        .tracker-card:hover {
+            transform: translateY(-8px);
+            border-color: #6366f1;
+            box-shadow: 0 15px 40px rgba(99,102,241,0.3);
+        }
+
+        .status-complete {
+            color: #4ade80;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            color: #f87171;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .btn-custom {
+            background: linear-gradient(135deg, #020553, #6366f1);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 40px;
+            width: 100%;
+            border: none;
+            color: white;
+            box-shadow: 0 10px 30px rgba(99,102,241,0.4);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="/">KNOWSURE</a>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="container dashboard-container">
+
+        <!-- PROFILE CARD -->
+        <div class="profile-card">
+            <h2>User Profile</h2>
+
+            <div class="info-item"><strong>Name:</strong> {{ first_name }} {{ last_name }}</div>
+            <div class="info-item"><strong>Knowsure ID:</strong> {{ knowsure_id }}</div>
+            <div class="info-item"><strong>Date of Birth:</strong> {{ dob }}</div>
+            <div class="info-item"><strong>Email:</strong> {{ email }}</div>
+            <div class="info-item"><strong>Nationality:</strong> {{ nationality }}</div>
+            <div class="info-item"><strong>Occupation:</strong> {{ occupation }}</div>
+
+            <div class="info-item">
+                <strong>IPFS Report:</strong>
+                <a href="{{ report_uri }}" target="_blank" style="color:#a5b4fc;">
+                    {{ report_uri }}
+                </a>
+            </div>
+        </div>
+
+        <!-- TRACKER -->
+        <h2 class="tracker-title">Verification Status</h2>
+
+        <div class="tracker-grid">
+
+            <!-- AGE -->
+            <div class="tracker-card">
+                <h4>Age Verification</h4>
+                <div class="status-complete">✔ Verified</div>
+            </div>
+
+            <!-- EMAIL -->
+            <div class="tracker-card" onclick="window.location.href='/verify_email'">
+                <h4>Email Verification</h4>
+
+                {% if email_verified %}
+                    <div class="status-complete">✔ Verified</div>
+                {% else %}
+                    <div class="status-pending">Pending</div>
+                {% endif %}
+            </div>
+
+            <!-- NATIONALITY (auto-verified) -->
+            <div class="tracker-card">
+                <h4>Nationality</h4>
+                <div class="status-complete">✔ Verified</div>
+            </div>
+
+            <!-- MOBILE -->
+            <div class="tracker-card" onclick="window.location.href='/verify_mobile'">
+                <h4>Mobile Verification</h4>
+
+                {% if mobile_verified %}
+                    <div class="status-complete">✔ Verified</div>
+                {% else %}
+                    <div class="status-pending">Pending</div>
+                {% endif %}
+            </div>
+
+            <!-- BIOMETRIC -->
+             <div class="tracker-card" onclick="window.location.href='/biometric_verify'">
+                <h4>Biometric Verification</h4>
+                {% if biometric_verified %}
+                <div class="status-complete">✔ Verified</div>
+                {% else %}
+                <div class="status-pending">Pending</div>
+                {% endif %}
+            </div>
+
+
+        </div>
+
+        <a href="/" class="btn btn-custom">Back to Home</a>
+
+    </div>
+
+</body>
+</html>
+
+

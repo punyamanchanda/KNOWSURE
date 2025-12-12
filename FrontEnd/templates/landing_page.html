@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Knowsure-KYC with surity</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: #0a0e27;
+            color: #fff;
+        }
+
+        /* Animated Background - Network Constellation */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: #0a0e27;
+        }
+
+        #constellation {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background: rgba(2, 5, 83, 0.9) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            padding: 15px 0;
+        }
+
+        .navbar-custom .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .navbar-brand {
+            font-size: 28px;
+            font-weight: bold !important;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+        }
+
+        .btn-dark {
+            background: #ffffff !important;
+            color: #020553 !important;
+            border: 2px solid #ffffff !important;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+            padding: 10px 30px !important;
+            font-size: 18px !important;
+            font-weight: 600 !important;
+        }
+
+        .btn-dark:hover {
+            background: rgba(255, 255, 255, 0.9) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Landing Content */
+        .landing-content {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .landing-content h1 {
+            font-size: 72px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease;
+        }
+
+        .landing-content h4 {
+            font-size: 28px;
+            margin-bottom: 40px;
+            color: #c7d2fe;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .btn-custom {
+            background: linear-gradient(135deg, #020553, #6366f1) !important;
+            color: white !important;
+            font-weight: bold !important;
+            padding: 18px 50px !important;
+            font-size: 20px !important;
+            border-radius: 50px !important;
+            border: none !important;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease 0.4s both;
+            box-shadow: 0 10px 30px rgba(2, 5, 83, 0.4);
+        }
+
+        .btn-custom:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.6);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator::before {
+            content: '↓';
+            font-size: 32px;
+            color: #6366f1;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-20px); }
+            60% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 70px;
+            background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .feature-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(99, 102, 241, 0.5);
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.3);
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+        }
+
+        .card-title {
+            font-size: 26px;
+            margin-bottom: 15px;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .card-description {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #c7d2fe;
+        }
+
+        /* Modal Styling */
+        .modal-content {
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: #fff;
+        }
+
+        .modal-header {
+            border-bottom: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .modal-title {
+            color: #fff;
+        }
+
+        .close {
+            color: #fff;
+            opacity: 0.8;
+        }
+
+        .close:hover {
+            color: #fff;
+            opacity: 1;
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: #fff;
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #6366f1;
+            color: #fff;
+            box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        label {
+            color: #c7d2fe;
+        }
+
+        @media (max-width: 768px) {
+            .landing-content h1 {
+                font-size: 42px;
+            }
+
+            .landing-content h4 {
+                font-size: 20px;
+            }
+
+            .btn-custom {
+                padding: 14px 35px !important;
+                font-size: 18px !important;
+            }
+
+            .features {
+                padding: 60px 30px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg" id="bg">
+        <canvas id="constellation"></canvas>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand font-weight-bold" href="#" style="color: rgb(246, 242, 242);">KNOWSURE</a>
+            <div class="ml-auto">
+                <button class="btn btn-dark" onclick="openPasswordModal('admin')">Admin</button>
+                <button class="btn btn-dark" onclick="openPasswordModal('bank')">Bank</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Landing Page Content -->
+    <div class="landing-content">
+        <h1>A KYC Application</h1>
+        <h4>Know your customer with surity</h4>
+        <a href="/choose_user" class="btn btn-custom btn-lg">Go to KYC Form</a>
+        <div class="scroll-indicator"></div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title">Verification Services</h2>
+        <div class="cards-grid">
+            <div class="feature-card" onclick="window.location.href='/existing-user'" style="cursor:pointer;">
+                <div class="card-icon">📅</div>
+                <h3 class="card-title">Age-Proof Verification</h3>
+                <p class="card-description">
+                    Verify customer age with accurate document validation and real-time authentication to ensure regulatory compliance.
+                </p>
+            </div>
+
+            <div class="feature-card" onclick="window.location.href='/existing-user'" style="cursor:pointer;">
+                <div class="card-icon">📱</div>
+                <h3 class="card-title">Mobile Verification</h3>
+                <p class="card-description">
+                    Instant mobile number verification through OTP validation for secure user identification.
+                </p>
+            </div>
+            <div class="feature-card" onclick="window.location.href='/existing-user'" style="cursor:pointer;">
+                <div class="card-icon">🌍</div>
+                <h3 class="card-title">Nationality Verification</h3>
+                <p class="card-description">
+                    Validate user's nationality using government-issued identity information and secure KYC records.
+                </p>
+            </div>
+            <div class="feature-card" onclick="window.location.href='/existing-user'" style="cursor:pointer;">
+                <div class="card-icon">✉️</div>
+                <h3 class="card-title">Email Verification</h3>
+                <p class="card-description">
+                    Ensure email authenticity using OTP-based verification for secure communication and identity validation.
+                </p>
+            </div>
+            <div class="feature-card" onclick="window.location.href='/existing-user'" style="cursor:pointer;">
+                <div class="card-icon">👤</div>
+                <h3 class="card-title">Biometric Verification</h3>
+                <p class="card-description">
+                    Advanced biometric authentication using fingerprint, facial recognition, and iris scanning for maximum security.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Password Modal -->
+    <div class="modal fade" id="passwordModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Enter Password</h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="passwordForm" method="POST" action="/admin_login">
+                        <input type="hidden" name="role" id="roleInput">
+                        <div class="form-group">
+                            <label for="passwordInput">Password:</label>
+                            <input type="password" name="password" id="passwordInput" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-custom btn-block">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Network Constellation Animation
+        const canvas = document.getElementById('constellation');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        const particles = [];
+        const particleCount = 80;
+        const connectionDistance = 150;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.radius = Math.random() * 2 + 1;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(99, 102, 241, 0.8)';
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+
+        function drawConnections() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < connectionDistance) {
+                        const opacity = (1 - distance / connectionDistance) * 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(99, 102, 241, ${opacity})`;
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+
+            drawConnections();
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+        
+        // Intersection Observer for card animations
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Password modal function
+        function openPasswordModal(role) {
+            $('#roleInput').val(role);
+            $('#passwordInput').val('');
+            $('#passwordModal').modal('show');
+        }
+    </script>
+
+</body>
+</html>

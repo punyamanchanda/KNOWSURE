@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e27;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: #0a0e27;
+        }
+
+        #constellation {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background: rgba(2, 5, 83, 0.9) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            padding: 15px 0;
+        }
+
+        .navbar-custom .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .navbar-brand {
+            font-size: 28px;
+            font-weight: bold !important;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+        }
+
+        .btn-dark,
+        .btn-custom {
+            background: #ffffff !important;
+            color: #020553 !important;
+            border: 2px solid #ffffff !important;
+            font-weight: 600 !important;
+            transition: all 0.3s ease;
+        }
+
+        .btn-dark:hover,
+        .btn-custom:hover {
+            background: rgba(255, 255, 255, 0.9) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Dashboard Content */
+        .dashboard-container {
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            box-shadow: 0 10px 40px rgba(99, 102, 241, 0.2);
+        }
+
+        .dashboard-container h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .dashboard-container h4 {
+            font-size: 22px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: #c7d2fe;
+        }
+
+        .form-group label {
+            color: #c7d2fe;
+            font-weight: bold;
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: #fff;
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #6366f1;
+            color: #fff;
+            box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
+        }
+
+        /* Modals */
+        .modal-content {
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: #fff;
+        }
+
+        .modal-header {
+            border-bottom: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .close {
+            color: #fff;
+            opacity: 0.8;
+        }
+
+        .close:hover {
+            opacity: 1;
+        }
+
+        .client-info p {
+            margin-bottom: 10px;
+            word-wrap: break-word;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                margin: 20px;
+                padding: 20px;
+            }
+
+            .dashboard-container h2 {
+                font-size: 28px;
+            }
+
+            .dashboard-container h4 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="animated-bg">
+        <canvas id="constellation"></canvas>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <button class="btn btn-dark ml-3" onclick="window.location.href = '/'">Back</button>
+        <div class="container d-flex justify-content-center">
+            <a class="navbar-brand font-weight-bold" href="#">KNOWSURE</a>
+        </div>
+    </nav>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <h2>Admin Dashboard</h2>
+
+        <h4>Check KYC Validity</h4>
+        <form id="checkValidityForm">
+            <div class="form-group">
+                <label for="user_id">Enter User ID:</label>
+                <input type="text" id="user_id" name="user_id" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-custom btn-block">Check</button>
+        </form>
+
+        <h4>Get Client Count</h4>
+        <form id="getClientCountForm">
+            <button type="submit" class="btn btn-custom btn-block">Get Client Count</button>
+        </form>
+
+        <h4>Client Database Information</h4>
+        <form id="getClientInfoForm">
+            <div class="form-group">
+                <label for="user_id_info">Enter User ID:</label>
+                <input type="text" id="user_id_info" name="user_id" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-custom btn-block">Get Info</button>
+        </form>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="validityModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">KYC Validity</h4>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p id="validityMessage"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="clientCountModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Client Count</h4>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p id="clientCountMessage"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="clientInfoModal">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Client Information</h4>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body client-info">
+                    <p><strong>User ID:</strong> <span id="clientUserId"></span></p>
+                    <p><strong>Report URI:</strong> <span id="clientReportUri"></span></p>
+                    <p><strong>Used:</strong> <span id="clientUsed"></span></p>
+                    <p><strong>Expiry Date:</strong> <span id="clientEndDate"></span></p>
+                    <p><strong>ZKP Proof:</strong> <span id="clientZkpProof"></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+        // Constellation Animation
+        const canvas = document.getElementById('constellation');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight

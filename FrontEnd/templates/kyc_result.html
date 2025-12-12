@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYC Registration</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #eef1f7;
+        }
+
+        .navbar-custom {
+            background-color: #020553;
+        }
+
+        .container {
+            max-width: 650px;
+            margin-top: 40px;
+        }
+
+        .card {
+            border-radius: 10px;
+            padding: 25px;
+            background-color: #ffffff;
+        }
+
+        .title {
+            text-align: center;
+            font-weight: 700;
+            color: #020553;
+            margin-bottom: 15px;
+        }
+
+        .info-box {
+            background: #f5f7ff;
+            border: 1px solid #d3d8ef;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 15px;
+        }
+
+        .info-box strong {
+            color: #020553;
+        }
+
+        .receipt-box {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #d8d8d8;
+        }
+
+        .btn-custom {
+            background-color: #020553;
+            color: white;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand font-weight-bold text-white" href="#">KNOWSURE</a>
+            <button class="btn btn-light" onclick="window.location.href='/'">Back</button>
+        </div>
+    </nav>
+
+    <!-- KYC register Card -->
+    <div class="container">
+        <div class="card shadow-lg">
+
+            <h3 class="title">KYC Registered Successfully</h3>
+
+            <!-- Knowsure ID -->
+            <div class="info-box">
+                <strong>Knowsure ID:</strong>
+                <div>{{ knowsure_id }}</div>
+            </div>
+
+            <!-- User ID -->
+            <div class="info-box">
+                <strong>User ID:</strong>
+                <div>{{ user_id }}</div>
+            </div>
+
+            <!-- ZKP Proof -->
+            <div class="info-box">
+                <strong>ZKP Proof:</strong>
+                <div>{{ zkp_proof }}</div>
+            </div>
+
+            <!-- IPFS Report -->
+            <div class="info-box">
+                <strong>IPFS Report URI:</strong>
+                <div>{{ report_uri }}</div>
+            </div>
+
+            <!-- Blockchain Receipt -->
+            <div class="info-box">
+                <strong>Transaction Receipt:</strong>
+                <pre class="receipt-box">{{ receipt }}</pre>
+            </div>
+
+            <div class="text-center mt-3">
+                <a href="/" class="btn btn-custom px-4">Go to Home</a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.4.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+
+</html>

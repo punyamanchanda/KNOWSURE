@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enter OTP</title>
+
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #0a0e27;
+            color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .verify-box {
+            max-width: 450px;
+            margin: 120px auto;
+            padding: 35px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+        .btn-custom {
+            background: linear-gradient(135deg,#020553,#6366f1);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            border: none;
+            width: 100%;
+            font-weight: bold;
+        }
+        .error-text { 
+            color: #ff6262; 
+            font-size: 14px; 
+            margin-top: 10px; 
+        }
+        .info-text {
+            margin-bottom: 15px;
+            color: #c7d2fe;
+        }
+        .btn-back {
+            background: transparent;
+            border: 1px solid #6366f1;
+            color: #6366f1;
+            padding: 10px 25px;
+            border-radius: 50px;
+            margin-top: 15px;
+            width: 100%;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="verify-box">
+        <h3>Enter OTP</h3>
+        <p class="info-text">
+            OTP has been sent to <strong>{{ mobile }}</strong>
+        </p>
+
+        <form method="POST" action="/verify_mobile_otp">
+            <input type="text"
+                   name="otp"
+                   class="form-control"
+                   placeholder="Enter 6-digit OTP"
+                   required
+                   maxlength="6"
+                   pattern="\d{6}">
+            
+            {% if error %}
+            <div class="error-text">{{ error }}</div>
+            {% endif %}
+
+            <button type="submit" class="btn-custom mt-4">Verify OTP</button>
+        </form>
+
+        <a href="/verify_mobile" class="btn-back">← Back</a>
+    </div>
+</body>
+</html>
+
+
+

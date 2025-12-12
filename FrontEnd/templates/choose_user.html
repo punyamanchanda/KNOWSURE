@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KnowSure – Continue</title>
+
+    <!-- Bootstrap -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e27;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background: rgba(2, 5, 83, 0.9);
+            padding: 15px 0;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .navbar-brand {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .choice-container {
+            max-width: 650px;
+            margin: 100px auto;
+            text-align: center;
+            background: rgba(10, 14, 39, 0.9);
+            padding: 50px 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.3);
+        }
+
+        .choice-container h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-custom {
+            background: linear-gradient(135deg, #020553, #6366f1);
+            color: white;
+            font-weight: bold;
+            padding: 15px 40px;
+            width: 100%;
+            margin-top: 20px;
+            font-size: 20px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-custom:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(99,102,241,0.6);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background Animation -->
+    <div class="animated-bg">
+        <canvas id="constellation"></canvas>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <a class="navbar-brand" href="/">KNOWSURE</a>
+    </nav>
+
+    <!-- Choice Box -->
+    <div class="choice-container">
+        <h2>How do you want to continue?</h2>
+
+        <button class="btn btn-custom" onclick="window.location.href='/new_user'">
+            New User – Create Knowsure ID
+        </button>
+
+        <button class="btn btn-custom" onclick="window.location.href='/existing-user'">
+            Existing User – Login to Dashboard
+        </button>
+    </div>
+
+</body>
+</html>

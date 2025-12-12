@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Verification</title>
+
+    <link rel="stylesheet"
+          href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <style>
+        body { background:#0a0e27; color:#fff; font-family:'Segoe UI'; }
+
+        .verify-box {
+            max-width:450px;
+            margin:120px auto;
+            padding:35px;
+            border-radius:20px;
+            background:rgba(255,255,255,0.05);
+            border:1px solid rgba(255,255,255,0.1);
+            text-align:center;
+        }
+
+        .btn-custom {
+            background:linear-gradient(135deg,#020553,#6366f1);
+            color:white;
+            padding:12px 25px;
+            width:100%;
+            border-radius:50px;
+            border:none;
+            font-weight:bold;
+        }
+    </style>
+
+<script>
+// 🔥 Sends mobile → backend, gets OTP → opens WhatsApp → redirects to OTP page
+async function sendOtp(event) {
+    event.preventDefault();
+
+    let mobile = document.getElementById("mobile").value.trim();
+    if (!mobile) {
+        alert("Enter mobile number.");
+        return;
+    }
+
+    try {
+        let response = await fetch("/generate_mobile_otp", {
+            method: "POST",
+            headers: {"Content-Type": "application/x-www-form-urlencoded"},
+            body: `mobile=${encodeURIComponent(mobile)}`
+        });
+
+        let data = await response.json();
+
+        if (data.error) {
+            alert("Error: " + data.error);
+            return;
+        }
+
+        let otp = data.otp;  
+
+        let whatsappURL =
+            `https://wa.me/91${mobile}?text=Your%20Knowsure%20OTP%20is%20${otp}`;
+        window.open(whatsappURL, "_blank");
+
+        window.location.href = "/verify_mobile_otp_page";
+
+    } catch (error) {
+        console.error(error);
+        alert("Failed to send OTP. Try again.");
+    }
+}
+</script>
+
+</head>
+<body>
+
+<div class="verify-box">
+    <h3>Verify Mobile Number</h3>
+    <p>Enter your mobile number to receive OTP</p>
+
+    <form onsubmit="sendOtp(event)">
+        <input type="text" id="mobile" class="form-control"
+               placeholder="Enter Mobile Number" required>
+        <button type="submit" class="btn-custom mt-4">Send OTP</button>
+    </form>
+
+</div>
+
+</body>
+</html>
+
+
